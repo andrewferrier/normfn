@@ -5,6 +5,23 @@ from tests.base_test_classes import NormfnTestCase
 
 
 class TestSubprocessArguments(NormfnTestCase):
+    def test_dry_run_filters_by_basename(self) -> None:
+        album = self.working_dir / "album"
+        photo = album / "pic1.jpg"
+        notes = album / "notes.txt"
+        self.touch(photo)
+        self.touch(notes)
+
+        rc, _, error, _ = self.invoke_as_subprocess(
+            [album], extra_params=["-r", "--dry-run", "--include", "pic?.jpg"]
+        )
+
+        assert rc == 0
+        assert f"Not moving {photo} to" in error
+        assert error.count("dry run") == 1
+        assert photo.exists()
+        assert notes.exists()
+
     def test_no_basicdateprefix(self) -> None:
         (rc, _, error, _) = self.invoke_as_subprocess(
             [], extra_params=["--help"], expect_output=True

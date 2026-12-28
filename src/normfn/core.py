@@ -1,6 +1,7 @@
 import locale
 import logging
 import sys
+from fnmatch import fnmatchcase
 from io import TextIOBase
 from pathlib import Path
 
@@ -66,28 +67,27 @@ def main(argv: list[str], syserr_handler: logging.StreamHandler[TextIOBase]) -> 
             msg = f"{filename} specified on the command line does not exist."
             raise FatalError(msg)
 
-        if filename.is_dir() and args.recursive:
-            new_filename = process_filename(filename, args, year_regexes, undo_log_file)
-            walk_tree(new_filename, args, year_regexes, undo_log_file)
-        else:
-            process_filename(filename, args, year_regexes, undo_log_file)
+        process_path(filename, args, year_regexes, undo_log_file)
 
 
-def walk_tree(
-    dirname: Path,
+def process_path(
+    path: Path,
     args: Args,
     year_regexes: YearRegexes,
     undo_log_file: Path | None,
 ) -> None:
-    logger.debug(f"Walking directory tree {dirname}")
-    dirlist: list[Path] = sorted(Path(dirname).iterdir())
+    for pattern in args.exclude:
+        if fnmatchcase(path.name, pattern):
+            logger.info(f"Skipping {path} as it matches --exclude {pattern}")
+            return
 
-    for entry in dirlist:
-        entry_full = dirname / entry
+    if not args.include or any(fnmatchcase(path.name, glob) for glob in args.include):
+        path = process_filename(path, args, year_regexes, undo_log_file)
 
-        entry_full = process_filename(entry_full, args, year_regexes, undo_log_file)
-        if entry_full.is_dir():
-            walk_tree(entry_full, args, year_regexes, undo_log_file)
+    if args.recursive and path.is_dir():
+        logger.debug(f"Walking directory tree {path}")
+        for entry in sorted(path.iterdir()):
+            process_path(entry, args, year_regexes, undo_log_file)
 
 
 def process_filename(

@@ -35,6 +35,8 @@ class Args:
     recursive: bool
     time_option: Literal["now", "earliest", "latest"]
     filenames: list[Path]
+    include: list[str] = dataclasses.field(default_factory=list)
+    exclude: list[str] = dataclasses.field(default_factory=list)
 
 
 def get_parser() -> argparse.ArgumentParser:
@@ -115,7 +117,29 @@ def get_parser() -> argparse.ArgumentParser:
         "--all",
         action="store_true",
         dest="all",
-        help="Affect all files, including those in default exclude lists.",
+        help="Disable default exclusions. --include and --exclude still apply.",
+    )
+
+    parser.add_argument(
+        "--include",
+        action="append",
+        default=[],
+        metavar="GLOB",
+        help=(
+            "Only rename files and directories matching this case-sensitive glob. "
+            "Repeat to match any pattern. With -r, still search other directories."
+        ),
+    )
+
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="GLOB",
+        help=(
+            "Skip names matching this case-sensitive glob, including entire "
+            "directory trees. Can be repeated. Takes precedence over --include."
+        ),
     )
 
     parser.add_argument(
