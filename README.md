@@ -177,7 +177,8 @@ echo 'source ~/.normfn.tcsh' >> ~/.tcshrc
 <!-- Please keep comment here to allow auto-update -->
 ```
 usage: normfn [-v] [-h] [-V] [--config PATH] [--initialize-config] [-n] [-a]
-              [-f] [-t] [-d] [-r] [--now | --latest | --earliest]
+              [--include GLOB] [--exclude GLOB] [-f] [-t] [-d] [-r] [--now |
+              --latest | --earliest]
               [--completions [{bash,zsh,tcsh,fish,powershell}]]
               [filename ...]
 
@@ -200,8 +201,14 @@ options:
                         Fails if the file already exists.
   -n, --dry-run         Don't actually make any changes, just show them.
                         Forces a single level of verbosity (-v).
-  -a, --all             Affect all files, including those in default exclude
-                        lists.
+  -a, --all             Disable default exclusions. --include and --exclude
+                        still apply.
+  --include GLOB        Only rename files and directories matching this case-
+                        sensitive glob. Repeat to match any pattern. With -r,
+                        still search other directories.
+  --exclude GLOB        Skip names matching this case-sensitive glob,
+                        including entire directory trees. Can be repeated.
+                        Takes precedence over --include.
   -f, --force           Overwrite target files if they already exist (USE WITH
                         CAUTION, consider using --dry-run first).
   -t, --add-time        If a time is not found in the filename, add one.
