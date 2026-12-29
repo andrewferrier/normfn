@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.1.0](https://github.com/andrewferrier/normfn/compare/v4.0.0...v4.1.0) (2026-12-29)
+
+
+### Features
+
+* filter renames with --include and --exclude globs ([792e9a4](https://github.com/andrewferrier/normfn/commit/792e9a430d776baf93b228c3ef5b8bc43b5dc91d))
+
+
+### Bug Fixes
+
+* Bump ruff version and fix issues ([35a98ad](https://github.com/andrewferrier/normfn/commit/35a98ad2b3cf6cc70900dce08432e8b177434b43))
+
 ## [4.0.0](https://github.com/andrewferrier/normfn/compare/v3.1.0...v4.0.0) (2026-10-24)
 
 
