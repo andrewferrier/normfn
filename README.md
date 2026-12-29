@@ -73,6 +73,19 @@ INFO: 2026-03-27-project/report.pdf moved to 2026-03-27-project/2024-06-01-repor
 INFO: 2026-03-27-project/notes.txt moved to 2026-03-27-project/2026-03-27-notes.txt
 ```
 
+Preview renames for JPG and PNG photos in nested albums, skipping thumbnails:
+
+```sh
+$ normfn --dry-run -r --include '*.jpg' --include '*.png' --exclude 'thumb-*' albums/
+```
+
+Quote the patterns so your shell leaves them for `normfn`. Globs match the
+original file or directory name, without the parent path, and are case-sensitive.
+Repeat `--include` to match any of several patterns. With `-r`, `normfn` searches
+directories that don't match `--include` without renaming them. `--exclude`
+always wins and skips the contents of matching directories too. `--all` only
+disables the built-in exclusions.
+
 ## Features
 
 - **Intelligent date detection**: Recognises a wide range of date formats
