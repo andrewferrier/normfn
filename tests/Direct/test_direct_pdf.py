@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import io
 from pathlib import Path
 
@@ -8,9 +8,7 @@ import pytest
 from tests.base_test_classes import NormfnTestCase
 
 
-def _create_pdf_with_creation_date(
-    path: Path, creation_date: datetime.datetime
-) -> None:
+def _create_pdf_with_creation_date(path: Path, creation_date: dt.datetime) -> None:
     writer = pypdf.PdfWriter()
     writer.add_blank_page(width=612, height=792)
     date_str = creation_date.strftime("D:%Y%m%d%H%M%S+00'00'")
@@ -49,7 +47,7 @@ def _create_pdf_with_raw_date_string(path: Path, date_str: str) -> None:
 class TestDirectPDF(NormfnTestCase):
     def test_pdf_creation_date_used(self) -> None:
         filename = self.working_dir / "document.pdf"
-        creation_date = datetime.datetime(2015, 2, 3, 10, 11, 12, tzinfo=datetime.UTC)
+        creation_date = dt.datetime(2015, 2, 3, 10, 11, 12, tzinfo=dt.UTC)
         _create_pdf_with_creation_date(filename, creation_date)
         error = self.invoke_directly([filename])
         assert not filename.exists()
@@ -59,7 +57,7 @@ class TestDirectPDF(NormfnTestCase):
 
     def test_pdf_already_has_date_prefix(self) -> None:
         filename = self.working_dir / "2020-01-01-document.pdf"
-        creation_date = datetime.datetime(2015, 2, 3, 10, 11, 12, tzinfo=datetime.UTC)
+        creation_date = dt.datetime(2015, 2, 3, 10, 11, 12, tzinfo=dt.UTC)
         _create_pdf_with_creation_date(filename, creation_date)
         error = self.invoke_directly([filename])
         assert filename.exists()
@@ -91,7 +89,7 @@ class TestDirectPDF(NormfnTestCase):
         # PDF creation date 2015-01-01 23:00:00 UTC = 2015-01-02 01:00:00 locally.
         self.set_local_timezone("UTC-2", request)
         filename = self.working_dir / "document.pdf"
-        creation_date = datetime.datetime(2015, 1, 1, 23, 0, 0, tzinfo=datetime.UTC)
+        creation_date = dt.datetime(2015, 1, 1, 23, 0, 0, tzinfo=dt.UTC)
         _create_pdf_with_creation_date(filename, creation_date)
         self.invoke_directly([filename])
         assert not filename.exists()
@@ -105,7 +103,7 @@ class TestDirectPDF(NormfnTestCase):
         # PDF creation date 2015-01-02 01:00:00 UTC = 2015-01-01 23:00:00 locally.
         self.set_local_timezone("UTC+2", request)
         filename = self.working_dir / "document.pdf"
-        creation_date = datetime.datetime(2015, 1, 2, 1, 0, 0, tzinfo=datetime.UTC)
+        creation_date = dt.datetime(2015, 1, 2, 1, 0, 0, tzinfo=dt.UTC)
         _create_pdf_with_creation_date(filename, creation_date)
         self.invoke_directly([filename])
         assert not filename.exists()

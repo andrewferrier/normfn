@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Install a wheel into a Debian package staging directory using the deb_system scheme."""
+"""Install a wheel into a Debian package staging directory."""
+
 import glob
 import sys
 import sysconfig
@@ -10,9 +11,10 @@ from installer.sources import WheelFile
 
 destdir, wheel_glob = sys.argv[1], sys.argv[2]
 
-wheels = glob.glob(wheel_glob)
+wheels = glob.glob(wheel_glob)  # noqa: PTH207
 if len(wheels) != 1:
-    raise SystemExit(f"Expected exactly 1 wheel matching {wheel_glob!r}, found: {wheels}")
+    msg = f"Expected exactly 1 wheel matching {wheel_glob!r}, found: {wheels}"
+    raise SystemExit(msg)
 
 dest = SchemeDictionaryDestination(
     sysconfig.get_paths(scheme="deb_system"),

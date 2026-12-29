@@ -1,5 +1,5 @@
 import calendar
-import datetime
+import datetime as dt
 import logging
 import re
 from collections.abc import Iterable
@@ -39,7 +39,7 @@ def first_not_none[T](values: Iterable[T | None]) -> T | None:
 
 
 def make_year_regexes(max_years_behind: int, max_years_ahead: int) -> YearRegexes:
-    year_now = datetime.datetime.now(tz=datetime.UTC).astimezone().year
+    year_now = dt.datetime.now(tz=dt.UTC).astimezone().year
     year_range_list = [
         str(year)
         for year in range(year_now - max_years_behind, year_now + max_years_ahead)

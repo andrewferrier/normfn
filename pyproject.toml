@@ -53,6 +53,7 @@ reportUnusedCallResult = false
 select = ["ALL"]
 ignore = [
     "COM",
+    "CPY001",
     "D100",
     "D101",
     "D102",

@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import io
 import logging
 import os
@@ -34,7 +34,7 @@ class NormfnTestCase:
         monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
 
     def get_date_prefix(self, postfix_dash: bool = True) -> str:  # noqa: FBT002
-        local_now = datetime.datetime.now(datetime.UTC).astimezone()
+        local_now = dt.datetime.now(dt.UTC).astimezone()
         str_return = local_now.strftime("%Y-%m-%d")
         if postfix_dash is True:
             str_return = str_return + "-"
@@ -83,7 +83,7 @@ class NormfnTestCase:
 
         return stream.getvalue()
 
-    def invoke_as_subprocess(  # noqa: PLR0913
+    def invoke_as_subprocess(  # noqa: PLR0913, PLR0917
         self,
         input_files: list[Path],
         extra_params: list[str] | None = None,

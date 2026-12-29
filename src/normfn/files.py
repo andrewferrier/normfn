@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import logging
 import os
 import re
@@ -40,7 +40,7 @@ def should_exclude(filename: str, basename: str) -> tuple[bool, re.Pattern[str] 
     return (False, None)
 
 
-def get_pdf_creation_date(filename: Path) -> datetime.datetime | None:
+def get_pdf_creation_date(filename: Path) -> dt.datetime | None:
     if filename.suffix.lower() != ".pdf":
         return None
 
@@ -50,7 +50,7 @@ def get_pdf_creation_date(filename: Path) -> datetime.datetime | None:
         logger.info("pypdf library not available; cannot read PDF creation date")
         return None
 
-    result: datetime.datetime | None = None
+    result: dt.datetime | None = None
 
     try:
         reader = pypdf.PdfReader(str(filename))
@@ -61,7 +61,7 @@ def get_pdf_creation_date(filename: Path) -> datetime.datetime | None:
             creation_date = reader.metadata.creation_date
             if creation_date is None:
                 logger.info(f"No creation date found in PDF metadata for {filename}")
-            elif not isinstance(creation_date, datetime.datetime):
+            elif not isinstance(creation_date, dt.datetime):
                 logger.info(
                     "Unexpected type for creation date in PDF %s: %s",
                     filename,
@@ -79,13 +79,13 @@ def get_pdf_creation_date(filename: Path) -> datetime.datetime | None:
 
 def get_timetouse(
     time_option: Literal["now", "earliest", "latest"], filename: Path
-) -> datetime.datetime:
+) -> dt.datetime:
     stat = filename.stat()
-    ctime = datetime.datetime.fromtimestamp(stat.st_ctime, tz=datetime.UTC)
-    mtime = datetime.datetime.fromtimestamp(stat.st_mtime, tz=datetime.UTC)
+    ctime = dt.datetime.fromtimestamp(stat.st_ctime, tz=dt.UTC)
+    mtime = dt.datetime.fromtimestamp(stat.st_mtime, tz=dt.UTC)
 
     if time_option == "now":
-        timetouse = datetime.datetime.now(tz=datetime.UTC)
+        timetouse = dt.datetime.now(tz=dt.UTC)
     elif time_option == "earliest":
         timetouse = min(ctime, mtime)
     else:
@@ -98,7 +98,7 @@ def shiftfile(undo_log_file: Path | None, source: Path, target: Path) -> None:
     source = source.resolve()
     target = target.resolve()
 
-    dt_now = datetime.datetime.now(tz=datetime.UTC).strftime("%Y-%m-%dT%H-%M-%S")
+    dt_now = dt.datetime.now(tz=dt.UTC).strftime("%Y-%m-%dT%H-%M-%S")
 
     try:
         shutil.move(source, target)

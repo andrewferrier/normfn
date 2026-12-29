@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import os
 import re
 from pathlib import Path
@@ -366,8 +366,8 @@ class TestDirectBasic(NormfnTestCase):
         os.utime(
             filename,
             (
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
             ),
         )
         error = self.invoke_directly([filename], extra_params=["--earliest"])
@@ -382,8 +382,8 @@ class TestDirectBasic(NormfnTestCase):
         os.utime(
             filename,
             (
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
             ),
         )
         error = self.invoke_directly([filename], extra_params=["--oldest"])
@@ -398,8 +398,8 @@ class TestDirectBasic(NormfnTestCase):
         os.utime(
             filename,
             (
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
             ),
         )
         error = self.invoke_directly([filename])
@@ -414,8 +414,8 @@ class TestDirectBasic(NormfnTestCase):
         os.utime(
             filename,
             (
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
             ),
         )
         error = self.invoke_directly([filename], extra_params=["--latest"])
@@ -430,8 +430,8 @@ class TestDirectBasic(NormfnTestCase):
         os.utime(
             filename,
             (
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
             ),
         )
         error = self.invoke_directly([filename], extra_params=["--newest"])
@@ -446,8 +446,8 @@ class TestDirectBasic(NormfnTestCase):
         os.utime(
             filename,
             (
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
-                datetime.datetime(1980, 1, 2, 3, 4, 5, tzinfo=datetime.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
+                dt.datetime(1980, 1, 2, 3, 4, 5, tzinfo=dt.UTC).timestamp(),
             ),
         )
         error = self.invoke_directly([filename], extra_params=["--now"])
@@ -821,7 +821,7 @@ class TestDirectBasic(NormfnTestCase):
         self.set_local_timezone("UTC-2", request)
         filename = self.working_dir / "blah.txt"
         self.touch(filename)
-        ts = datetime.datetime(2015, 1, 1, 23, 0, 0, tzinfo=datetime.UTC).timestamp()
+        ts = dt.datetime(2015, 1, 1, 23, 0, 0, tzinfo=dt.UTC).timestamp()
         os.utime(filename, (ts, ts))
         self.invoke_directly([filename])
         assert not filename.exists()
@@ -836,7 +836,7 @@ class TestDirectBasic(NormfnTestCase):
         self.set_local_timezone("UTC+2", request)
         filename = self.working_dir / "blah.txt"
         self.touch(filename)
-        ts = datetime.datetime(2015, 1, 2, 1, 0, 0, tzinfo=datetime.UTC).timestamp()
+        ts = dt.datetime(2015, 1, 2, 1, 0, 0, tzinfo=dt.UTC).timestamp()
         os.utime(filename, (ts, ts))
         self.invoke_directly([filename])
         assert not filename.exists()
@@ -849,7 +849,7 @@ class TestDirectBasic(NormfnTestCase):
         self.set_local_timezone("UTC-5", request)
         filename = self.working_dir / "blah.txt"
         self.touch(filename)
-        ts = datetime.datetime(2015, 1, 1, 20, 0, 0, tzinfo=datetime.UTC).timestamp()
+        ts = dt.datetime(2015, 1, 1, 20, 0, 0, tzinfo=dt.UTC).timestamp()
         os.utime(filename, (ts, ts))
         self.invoke_directly([filename], extra_params=["--add-time"])
         assert not filename.exists()
@@ -864,7 +864,7 @@ class TestDirectBasic(NormfnTestCase):
         self.set_local_timezone("America/New_York", request)
         filename = self.working_dir / "blah.txt"
         self.touch(filename)
-        ts = datetime.datetime(2015, 7, 1, 3, 0, 0, tzinfo=datetime.UTC).timestamp()
+        ts = dt.datetime(2015, 7, 1, 3, 0, 0, tzinfo=dt.UTC).timestamp()
         os.utime(filename, (ts, ts))
         self.invoke_directly([filename])
         assert not filename.exists()
@@ -879,7 +879,7 @@ class TestDirectBasic(NormfnTestCase):
         self.set_local_timezone("America/New_York", request)
         filename = self.working_dir / "blah.txt"
         self.touch(filename)
-        ts = datetime.datetime(2015, 1, 2, 4, 0, 0, tzinfo=datetime.UTC).timestamp()
+        ts = dt.datetime(2015, 1, 2, 4, 0, 0, tzinfo=dt.UTC).timestamp()
         os.utime(filename, (ts, ts))
         self.invoke_directly([filename])
         assert not filename.exists()
@@ -898,7 +898,7 @@ class TestDirectBasic(NormfnTestCase):
         self.set_local_timezone("Europe/London", request)
         filename = self.working_dir / "blah.txt"
         self.touch(filename)
-        ts = datetime.datetime(2015, 7, 15, 21, 30, 0, tzinfo=datetime.UTC).timestamp()
+        ts = dt.datetime(2015, 7, 15, 21, 30, 0, tzinfo=dt.UTC).timestamp()
         os.utime(filename, (ts, ts))
         self.invoke_directly([filename], extra_params=["--add-time"])
         assert not filename.exists()
@@ -916,7 +916,7 @@ class TestDirectBasic(NormfnTestCase):
         self.set_local_timezone("Europe/London", request)
         filename = self.working_dir / "blah.txt"
         self.touch(filename)
-        ts = datetime.datetime(2015, 12, 15, 22, 30, 0, tzinfo=datetime.UTC).timestamp()
+        ts = dt.datetime(2015, 12, 15, 22, 30, 0, tzinfo=dt.UTC).timestamp()
         os.utime(filename, (ts, ts))
         self.invoke_directly([filename], extra_params=["--add-time"])
         assert not filename.exists()
