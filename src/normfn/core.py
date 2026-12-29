@@ -116,23 +116,15 @@ def process_filename(
         logger.debug("New filename would be identical, skipping.")
         return original_path
 
-    move_it = True
-
     if target_path.exists() and not args.force:
         raise FatalError(
             f"Want to move {original_path} to "
             + f"{target_path}, but it already exists."
         )
 
-    if move_it:
-        if not args.dry_run:
-            shiftfile(undo_log_file, original_path, target_path)
-            return target_path
+    if not args.dry_run:
+        shiftfile(undo_log_file, original_path, target_path)
+        return target_path
 
-        logger.info(
-            f"Not moving {str(original_path).strip()} to {target_path}; dry run."
-        )
-        return original_path
-
-    logger.info(f"Not moving {str(original_path).strip()}")
+    logger.info(f"Not moving {str(original_path).strip()} to {target_path}; dry run.")
     return original_path
